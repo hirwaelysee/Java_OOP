@@ -1,0 +1,270 @@
+OOP PRACTICAL PROGRAMMING EXERCISES
+
+Instructions:
+Write a Java program for each of the following exercises.
+Use appropriate variable declarations, Scanner for user input, control statements, and loops where required.
+
+
+
+1. STUDENT INFORMATION
+
+Write a Java program that asks the user to enter:
+* Student name
+* Age
+* Registration number
+* Marks
+
+Store each value in an appropriate variable and display all the entered information.
+
+
+
+2. SIMPLE CALCULATOR
+
+Write a Java program that asks the user to enter two numbers and an operator (+, -, *, /).
+
+Use a control statement to perform the selected operation and display the result.
+
+
+
+3. POSITIVE, NEGATIVE OR ZERO
+
+Write a Java program that asks the user to enter an integer.
+
+Use an if-else statement to determine whether the number is:
+* Positive
+* Negative
+* Zero
+
+Display the appropriate result.
+
+
+
+4. PASS OR FAIL
+
+Write a Java program that asks a student to enter marks out of 100.
+
+If the marks are 50 or above, display "Pass".
+
+Otherwise, display "Fail".
+
+
+
+5. GRADE CALCULATOR
+
+Write a Java program that asks the user to enter marks between 0 and 100.
+
+Use control statements to determine the grade using the following rules:
+
+80 - 100 = A
+70 - 79  = B
+60 - 69  = C
+50 - 59  = D
+Below 50 = F
+
+If the user enters marks below 0 or above 100, display "Invalid Marks".
+
+
+
+6. EVEN OR ODD
+
+Write a Java program that asks the user to enter an integer.
+
+Determine whether the entered number is even or odd and display the result.
+
+
+
+7. LARGEST OF THREE NUMBERS
+
+Write a Java program that asks the user to enter three numbers.
+
+Use control statements to determine and display the largest number.
+
+
+
+8. VOTING ELIGIBILITY
+
+Write a Java program that asks the user to enter:
+* Name
+* Age
+
+If the age is 18 or above, display that the person is eligible to vote.
+
+Otherwise, calculate and display how many years remain before the person becomes eligible to vote.
+
+
+
+9. MULTIPLICATION TABLE USING FOR LOOP
+
+Write a Java program that asks the user to enter a number.
+
+Use a for loop to display the multiplication table of that number from 1 to 12.
+
+For example, if the user enters 5:
+
+5 x 1 = 5
+5 x 2 = 10
+...
+5 x 12 = 60
+
+
+
+10. DISPLAY NUMBERS FROM 1 TO N
+
+Write a Java program that asks the user to enter a positive integer N.
+
+Use a for loop to display all numbers starting from 1 up to N.
+
+
+
+11. SUM OF NUMBERS FROM 1 TO N
+
+Write a Java program that asks the user to enter a positive integer N.
+
+Use a for loop to calculate the sum of all numbers from 1 to N.
+
+Display the final sum.
+
+
+
+12. DISPLAY EVEN NUMBERS
+
+Write a Java program that asks the user to enter a maximum number.
+
+Use a for loop to display all even numbers between 1 and the entered number.
+
+
+13. COUNTDOWN USING WHILE LOOP
+
+Write a Java program that asks the user to enter a positive integer.
+
+Use a while loop to display a countdown from the entered number to 0.
+
+For example, if the user enters 5:
+
+5
+4
+3
+2
+1
+0
+
+
+
+14. PASSWORD VALIDATION USING WHILE LOOP
+
+Write a Java program that declares the correct password as:
+
+Java123
+
+Ask the user to enter a password.
+
+Use a while loop to continue asking for the password until the user enters the correct password.
+
+When the correct password is entered, display:
+
+"Login Successful"
+
+
+
+15. SUM OF ENTERED NUMBERS USING WHILE LOOP
+
+Write a Java program that continuously asks the user to enter numbers.
+
+Use a while loop to calculate the total of all entered numbers.
+
+The program should stop asking for numbers when the user enters 0.
+
+After the loop stops, display the total sum.
+
+
+
+16. PIN VERIFICATION USING DO-WHILE LOOP
+
+Write a Java program that declares the correct PIN as:
+
+2026
+
+Ask the user to enter a PIN.
+
+Use a do-while loop to continue asking for the PIN until the correct PIN is entered.
+
+When the correct PIN is entered, display:
+
+"Access Granted"
+
+
+
+17. MENU SYSTEM USING DO-WHILE LOOP
+
+Write a Java program that displays the following menu:
+
+1. Add
+2. Subtract
+3. Multiply
+4. Exit
+
+Ask the user to select an option.
+
+If the user selects options 1, 2, or 3, ask for two numbers and perform the selected operation.
+
+Use a do-while loop to continue displaying the menu until the user selects option 4.
+
+
+18. ATM WITHDRAWAL SYSTEM
+
+Write a Java program that declares an initial account balance.
+
+Ask the user to enter an amount they want to withdraw.
+
+If the withdrawal amount is greater than the available balance, display:
+
+"Insufficient Balance"
+
+Otherwise, subtract the withdrawal amount from the balance and display the remaining balance.
+
+Use a loop to allow the user to make multiple withdrawals.
+
+The program should stop when the user chooses to exit.
+
+--------------------------------------------------
+
+19. STUDENT MARKS ANALYSIS
+
+Write a Java program that asks the user to enter the number of students in a class.
+
+Use a for loop to ask for the marks of each student.
+
+For each student:
+
+* If marks are 50 or above, consider the student as passed.
+* If marks are below 50, consider the student as failed.
+
+At the end of the program, display:
+
+* Total number of students
+* Number of students who passed
+* Number of students who failed
+
+ 
+
+20. NUMBER GUESSING GAME
+
+Write a Java program that declares a secret number between 1 and 20.
+
+Ask the user to guess the secret number.
+
+Use a do-while loop to continue asking until the user guesses the correct number.
+
+If the entered number is greater than the secret number, display:
+
+"Too High"
+
+If the entered number is less than the secret number, display:
+
+"Too Low"
+
+When the correct number is entered, display:
+
+"Correct!"
+
+Also display the total number of attempts made by the user.
