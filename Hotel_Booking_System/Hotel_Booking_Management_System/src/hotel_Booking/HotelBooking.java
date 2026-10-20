@@ -8,7 +8,7 @@ public class HotelBooking {
     private int numberOfNights;
     private int numberOfGuests;
     private double roomPrice;
-    private int discount;
+    private double discount;
     private double totalAmount;
 
     public HotelBooking(
@@ -76,10 +76,10 @@ public class HotelBooking {
     }
 
     // getter and setter for discount
-    public int getDiscount() {
+    public double getDiscount() {
         return discount;
     }
-    public void setDiscount(int discount) {
+    public void setDiscount(double discount) {
         this.discount = discount;
     }
 
@@ -94,14 +94,16 @@ public class HotelBooking {
 
     // method to output details for a booking
     public void bookingDetails(){
+        System.out.println("========================================");
         System.out.println("Booking ID: " + this.bookingId);
         System.out.println("Customer Name: " + this.customerName);
         System.out.println("Room Type: " + this.roomType);
         System.out.println("Number of Nights: " + this.numberOfNights);
         System.out.println("Number of Guests: " + this.numberOfGuests);
-        System.out.println("Room Price: " + this.roomPrice);
+        System.out.println("Room Price: $" + this.roomPrice);
         System.out.println("Discount: " + this.discount);
-        System.out.println("Total Amount: " + this.totalAmount);
+        System.out.println("Total Amount: $" + this.totalAmount);
+        System.out.println("======================================");
     }
 
 }
