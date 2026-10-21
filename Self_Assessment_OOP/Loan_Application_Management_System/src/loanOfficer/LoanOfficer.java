@@ -65,7 +65,7 @@ public class LoanOfficer {
         System.out.println("Officer Name: " + officerName);
         System.out.println("Officer Email: " + officerEmail);
         System.out.println("Years of Experience: " + yearsOfExperience);
-        System.out.println("Bank Branch: " + bankBranch);
+        System.out.println("Bank Branch: " + bankBranch.getBranchName());
         System.out.println("=======================================");
     }
 }
