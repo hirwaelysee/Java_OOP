@@ -20,7 +20,6 @@ public class Main {
         do {
 
             try{
-                System.out.println("Enter the front number for the service");
                 System.out.println("1. Register Bank Branch");
                 System.out.println("2. Register Customer");
                 System.out.println("3. Register Loan Officer");
@@ -32,7 +31,7 @@ public class Main {
                 System.out.println("9. Record Loan Repayment");
                 System.out.println("10. View Loan Summary / Records");
                 System.out.println("0. Exit");
-
+                System.out.println("Enter the front number for the service");
                 choice = Integer.parseInt(input.nextLine());
 
                 switch (choice) {
@@ -264,11 +263,172 @@ public class Main {
                         }
 
                     break;
+
                     // register loan officer
                     case 3:
+                        int numberOfLoanOfficers = 0;
+                        // validation for number of loan officers
+                        do{
+                            try{
+                                System.out.println("Enter number of loan officers you want to register : ");
+                                numberOfLoanOfficers = Integer.parseInt(input.nextLine());
+
+                                if(numberOfLoanOfficers < 1){
+                                    System.out.println("Please enter a number greater than 1");
+                                }
+                            }catch(NumberFormatException e){
+                                System.out.println("Please enter a valid number");
+                            }
+                        }while(numberOfLoanOfficers<1);
+
+                        LoanOfficer[] loanOfficers = new LoanOfficer[numberOfLoanOfficers];
+
+                        for(int i=0; i<numberOfLoanOfficers; i++){
+                            System.out.println("Enter information for the officer "+(i+1)+" you want to register : ");
+                            // inputting officer id
+                            int officerId = 0;
+                            do{
+                                try{
+                                    System.out.println("Enter officer id you want to register : ");
+                                    officerId = Integer.parseInt(input.nextLine());
+
+                                    if(officerId <1){
+                                        System.out.println("Please enter a number greater than 1");
+                                    }
+
+                                }catch (NumberFormatException e){
+                                    System.out.println("Please enter a number greater than 1 and valid number");
+                                }
+                            }while(officerId<1);
+
+                            // officer name
+                            String officerName = "";
+                            do {
+
+                                System.out.println("Enter officer name you want to register : ");
+                                officerName = input.nextLine();
+
+                                if(officerName.isEmpty()){
+                                    System.out.println("Please enter a valid name");
+                                }
+
+                            }while(officerName.isEmpty());
+
+                            // officer Email
+                            String  officerEmail = " ";
+                            do{
+
+                                System.out.println("Enter officer email you want to register : ");
+                                officerEmail = input.nextLine();
+
+                                if(officerEmail.isEmpty()){
+                                    System.out.println("Please enter a valid email");
+                                }
+
+                            }while(officerEmail.isEmpty());
+
+                            // years of experience
+                            int yearsOfExperience = 0;
+                            do{
+                                try{
+                                    System.out.println("Enter officer years of experience : ");
+                                    yearsOfExperience = Integer.parseInt(input.nextLine());
+
+                                    if(yearsOfExperience <0){
+                                        System.out.println("Please enter a number greater than 1");
+                                    }
+
+                                }catch (NumberFormatException e){
+                                    System.out.println("Please enter a number greater than 1 and valid number");
+                                }
+                            }while(yearsOfExperience<0);
+
+                            // bank Branch
+
+                            // inputting branch id
+                            int branchId = 0;
+                            do{
+                                try{
+                                    System.out.println("Enter branch id you want to register the officer to : ");
+                                    branchId = Integer.parseInt(input.nextLine());
+
+                                    if(branchId <1){
+                                        System.out.println("Please enter a number greater than 1");
+                                    }
+
+                                }catch (NumberFormatException e){
+                                    System.out.println("Please enter a number greater than 1 and valid number");
+                                }
+                            }while(branchId<1);
+
+                            // branch name
+                            String branchName = "";
+                            do {
+
+                                System.out.println("Enter branch name you want to register : ");
+                                branchName = input.nextLine();
+
+                                if(branchName.isEmpty()){
+                                    System.out.println("Please enter a valid name");
+                                }
+
+                            }while(branchName.isEmpty());
+
+                            // branch code
+                            String  branchCode = " ";
+                            do{
+
+                                System.out.println("Enter branch code you want to register : ");
+                                branchCode = input.nextLine();
+
+                                if(branchCode.isEmpty()){
+                                    System.out.println("Please enter a valid code");
+                                }
+
+                            }while(branchCode.isEmpty());
+
+                            // branch location
+                            String branchLocation = "";
+
+                            do{
+                                System.out.println("Enter branch location you want to register : ");
+                                branchLocation = input.nextLine();
+
+                                if(branchLocation.isEmpty()){
+                                    System.out.println("Please enter a valid location");
+                                }
+
+                            }while(branchLocation.isEmpty());
+
+                            // branchManager
+                            String branchManager = "";
+                            do{
+                                System.out.println("Enter branch Manager for the "+ branchName +" you want to register the officer : ");
+                                branchManager = input.nextLine();
+
+                                if(branchManager.isEmpty()){
+                                    System.out.println("Please Enter a valid branch manager");
+                                }
+                            }while(branchManager.isEmpty());
+
+                            BankBranch obj = new BankBranch(branchId, branchName,branchCode, branchLocation, branchManager);
+
+                            LoanOfficer officer = new LoanOfficer(officerId, officerName, officerEmail, yearsOfExperience, obj);
+                            loanOfficers[i] = officer;
+
+                        }
+                        // displaying registered bank branches
+                        for(int i=0; i<loanOfficers.length; i++){
+                            System.out.println("==============================");
+                            System.out.println("Registered LoanOfficer: "+ (i+1));
+                            loanOfficers[i].displayLoanOfficerDetails();
+                        }
                     break;
+
+
                     // register loan product
                     case 4:
+                        // start here for the next time
                     break;
                     // register guarantor
                     case 5:
