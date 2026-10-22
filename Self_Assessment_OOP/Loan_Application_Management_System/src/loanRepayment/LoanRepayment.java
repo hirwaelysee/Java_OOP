@@ -18,7 +18,6 @@ public class LoanRepayment {
         this.processedBy = processedBy;
     }
 
-    // getters and setters for getrepaymentid
     public int getRepaymentId() {
         return repaymentId;
     }
@@ -26,7 +25,7 @@ public class LoanRepayment {
     public void setRepaymentId(int repaymentId) {
         this.repaymentId = repaymentId;
     }
-    // getters and setters for loanApplication
+
     public LoanApplication getLoanApplication() {
         return loanApplication;
     }
@@ -35,30 +34,37 @@ public class LoanRepayment {
         this.loanApplication = loanApplication;
     }
 
-    // getters and setters for repaymentAmount
     public double getRepaymentAmount() {
         return repaymentAmount;
     }
+
     public void setRepaymentAmount(double repaymentAmount) {
         this.repaymentAmount = repaymentAmount;
     }
 
-    //getters and setters for repaymentDate
     public String getRepaymentDate() {
         return repaymentDate;
     }
+
     public void setRepaymentDate(String repaymentDate) {
         this.repaymentDate = repaymentDate;
     }
 
-    // getters and setters for processed by
     public LoanOfficer getProcessedBy() {
         return processedBy;
     }
+
     public void setProcessedBy(LoanOfficer processedBy) {
         this.processedBy = processedBy;
     }
 
-
+    public void displayRepaymentDetails() {
+        System.out.println("=========================================");
+        System.out.println("Repayment ID    : " + repaymentId);
+        System.out.println("Application ID  : " + loanApplication.getApplicationId());
+        System.out.println("Repayment Amount: " + repaymentAmount);
+        System.out.println("Payment Date    : " + repaymentDate);
+        System.out.println("Processed By    : " + processedBy.getOfficerName());
+        System.out.println("=========================================");
+    }
 }
-
