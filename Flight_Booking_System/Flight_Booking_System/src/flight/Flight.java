@@ -3,13 +3,13 @@ package flight;
 import airport.Airport;
 
 public class Flight {
-    private String flightId;
+    private int flightId;
     private String flightNumber;
     private Airport departureAirport;
     private Airport destinationAirport;
     private int availableSeats;
 
-    public Flight(String flightId, String flightNumber, Airport departureAirport, Airport destinationAirport, int availableSeats) {
+    public Flight(int flightId, String flightNumber, Airport departureAirport, Airport destinationAirport, int availableSeats) {
         this.flightId = flightId;
         this.flightNumber = flightNumber;
         this.departureAirport = departureAirport;
@@ -18,10 +18,10 @@ public class Flight {
     }
 
     // setter and getter for flightid
-    public String getFlightId() {
+    public int getFlightId() {
         return flightId;
     }
-    public void setFlightId(String flightId) {
+    public void setFlightId(int flightId) {
         this.flightId = flightId;
     }
 

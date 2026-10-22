@@ -11,6 +11,13 @@ public class Main {
     public static void main(String[] args) {
         Scanner input = new Scanner(System.in);
 
+        // arrays for the storage
+        Airport[] airports = null;
+        Flight[] flights = null;
+        Passenger[] passengers = null;
+        AirlineEmployee[] airlineEmployees = null;
+        Booking[] bookings = null;
+
         int choice= 0;
 
         while(choice != 16){
@@ -41,7 +48,7 @@ public class Main {
 
                     int numberOfAirports = Integer.parseInt(input.nextLine());
 
-                    Airport[] airports = new Airport[numberOfAirports];
+                    airports = new Airport[numberOfAirports];
 
                     for(int i = 0; i < numberOfAirports; i++){
                         //airport id
@@ -116,19 +123,24 @@ public class Main {
                     int numberOfFlights;
 
                     numberOfFlights = Integer.parseInt(input.nextLine());
-                    Flight[] flights = new Flight[numberOfFlights];
+                    flights = new Flight[numberOfFlights];
 
                     for(int i = 0; i < numberOfFlights; i++){
                         // flight id
                         System.out.println("Enter details for "+ (i+1) + " flight");
-                        String flightId = "";
+                        int flightId = 0;
                         do{
-                            System.out.println("Enter flight's ID");
-                            flightId = input.nextLine();
-                            if(flightId.isEmpty()){
-                                System.out.println("Please enter flight ID");
+                            try{
+                                System.out.println("Enter flight's ID");
+                                flightId = Integer.parseInt(input.nextLine());
+                                if(flightId <1){
+                                    System.out.println("Please enter flight ID");
+                                }
+                            }catch(NumberFormatException e){
+                                System.out.println("Invalid input: please input a number");
                             }
-                        }while(flightId.isEmpty());
+
+                        }while(flightId<1);
 
                         // flight Number
                         String flightNumber = "";
@@ -316,7 +328,7 @@ public class Main {
                         }
                     }while(passengerCount < 1);
 
-                    Passenger[] passengers = new Passenger[passengerCount];
+                    passengers = new Passenger[passengerCount];
 
                     for(int i = 0; i < passengerCount; i++){
                         System.out.println("Enter information of passenger "+ (i+1));
@@ -403,8 +415,6 @@ public class Main {
                             System.out.println("Invalid input: please input a number");
                         }
                     }while(numberOfAirlineEmployees < 1);
-
-                    AirlineEmployee[] airlineEmployees = new AirlineEmployee[numberOfAirlineEmployees];
 
                     for(int i = 0; i < numberOfAirlineEmployees; i++){
                         System.out.println("Enter airline employee "+(i+1));
@@ -520,28 +530,346 @@ public class Main {
 
                 // booking a flight
                 case 5:
+                    // to select a booking you need to be a passenger and
+                    // flights should be registered and airline employees should
+                    // have employees
+                    if(passengers == null || flights == null || airlineEmployees == null){
+                        System.out.println("Please make sure passengers, flights, and employees are registered");
+                        break;
+                    }
 
+                    // registering number of bookings and it's validation
+                    int numberOfBookings = 0;
+                    do{
+                        try{
+                            System.out.println("Enter number of bookings");
+                            numberOfBookings = Integer.parseInt(input.nextLine());
+                            if(numberOfBookings < 1){
+                                System.out.println("Please enter the number of bookings");
+                            }
+                        }catch(IllegalArgumentException e){}
+                    }while(numberOfBookings < 1);
+
+                    bookings = new Booking[numberOfBookings];
+
+                    for(int i = 0; i < numberOfBookings; i++){
+                        System.out.println("Enter details for booking "+(i+1));
+
+                        // booking id for the booking and it's validation
+                        int bookingId = 0;
+                        do{
+                            try{
+                                System.out.println("Enter booking id for booking ");
+                                bookingId = Integer.parseInt(input.nextLine());
+                                if(bookingId < 1){
+                                    System.out.println("Please enter the booking id");
+                                }
+                            }catch (IllegalArgumentException e){
+                                System.out.println("Invalid input please try again");
+                            }
+                        }while(bookingId < 1);
+
+                        // select passenger by passport
+                        Passenger selectedPassenger = null;
+                        // continue retrying until you enter a valid passenger
+                        do{
+                            try{
+                                System.out.println("Enter passenger passport number");
+                                String passNo = input.nextLine().trim();
+                                for(int j = 0; j < passengers.length; j++){
+                                    if(passengers[j].getPassportNumber().trim().equalsIgnoreCase(passNo)){
+                                        selectedPassenger = passengers[j];
+                                        break;
+                                    }
+                                }
+                                if(selectedPassenger == null){
+                                    System.out.println("Passenger not found with passport: "+passNo);
+                                }
+                            }catch (IllegalArgumentException e){
+                                System.out.println("Please enter the passenger passport number");
+                            }
+                        }while(selectedPassenger == null);
+
+                        // select flight by flight number
+                        Flight selectedFlight = null;
+                        do{
+                            // checks if the selected flight is registered in flights
+                            try{
+                                System.out.println("Enter flight number");
+                                String flightNo = input.nextLine();
+
+                                for(int j = 0; j < flights.length; j++){
+                                    if(flights[j].getFlightNumber().equalsIgnoreCase(flightNo)){
+                                        selectedFlight = flights[j];
+                                        break;
+                                    }
+                                }
+                                if(selectedFlight == null){
+                                    System.out.println("Flight not found with flight: "+flightNo);
+                                }else if(selectedFlight.getAvailableSeats() <= 0){
+                                    System.out.println("No seats available on this flight! Sorry");
+                                    selectedFlight = null;
+                                }
+                            }catch(IllegalArgumentException e){
+                                System.out.println("Please enter the flight number");
+                            }
+                        }while(selectedFlight == null);
+
+                        // select airline employee by id
+                        AirlineEmployee selectedAirlineEmployee = null;
+                        do{
+                            int empId = 0;
+                            try{
+                                System.out.println("Enter airline employee id for booking ");
+                                empId = Integer.parseInt(input.nextLine());
+                                for(int j= 0;j< airlineEmployees.length; j++){
+                                    if(airlineEmployees[j].getEmployeeId() == empId){
+                                        selectedAirlineEmployee = airlineEmployees[j];
+                                        break;
+                                    }
+                                }
+                                if(selectedAirlineEmployee == null){
+                                    System.out.println("Employee not found with employee id: "+empId);
+                                }
+                            }catch(IllegalArgumentException e){
+                                System.out.println("Please enter the employee id");
+                            }
+                        }while(selectedAirlineEmployee == null);
+
+                        // update available seats and create a booking
+                        selectedFlight.setAvailableSeats(selectedFlight.getAvailableSeats()-1);
+                        Booking newBooking = new Booking(bookingId,selectedPassenger, selectedFlight, selectedAirlineEmployee,"CONFIRMED");
+
+                        bookings[i] = newBooking;
+                        System.out.println("Flight Booked successfully! Remaining seats: "+ selectedFlight.getAvailableSeats());
+                    }
                 break;
+                // cancel a booking
                 case 6:
+                    if(bookings == null){
+                        System.out.println("No bookings have been made yet !!");
+                        break;
+                    }
+                    int cancelId = 0;
+
+                    // validation of booking id entered which will be stored as cancel id
+                    do{
+                        try{
+                            System.out.println("Enter booking id to cancel ");
+                            cancelId = Integer.parseInt(input.nextLine());
+                            if(cancelId < 1){
+                                System.out.println("booking id to cancel can't be below 1");
+                            }
+                        }catch(NumberFormatException e){
+                            System.out.println("booking id should be a number");
+                        }
+                    }while(cancelId<1);
+
+                    boolean foundBooking = false;
+                    for(int i = 0; i < bookings.length; i++){
+                        if(bookings[i] != null && bookings[i].getBookingId() == cancelId){
+                            foundBooking = true;
+                            if(bookings[i].getBookingStatus().equals("CANCELLED")){
+                                System.out.println("This booking is already cancelled");
+                            }else{
+                                bookings[i].setBookingStatus("CANCELLED");
+                                bookings[i].getFlight().setAvailableSeats(bookings[i].getFlight().getAvailableSeats()+1);
+                                System.out.println("Booking id "+ cancelId+ " cancelled successfully. Seat returned!" );
+                            }
+                            break;
+                        }
+                    }
+                    if(!foundBooking){
+                        System.out.println("Booking id not found with booking id "+cancelId);
+                    }
                 break;
+                // view all airports
                 case 7:
+                    if(airports == null){
+                        System.out.println("No airports have been registered yet !!");
+                    }else{
+                        System.out.println("All airports");
+                        for(int i = 0; i < airports.length; i++){
+                            System.out.println(airports[i].toString());
+                        }
+                    }
                 break;
+                // view all flights
                 case 8:
+                    if(flights == null){
+                        System.out.println("No flights have been registered yet !!");
+                    }else{
+                        for(int i = 0; i < flights.length; i++){
+                            System.out.println(flights[i].toString());
+                        }
+                    }
                 break;
+                // view all passengers
                 case 9:
+                    if(passengers == null){
+                        System.out.println("No passengers have been registered yet !!");
+                    }
+                    else{
+                        System.out.println("All passengers");
+                        for(int i = 0; i < passengers.length; i++){
+                            System.out.println(passengers[i].toString());
+                        }
+                    }
                 break;
+                // view all airline employees
                 case 10:
+                    if(airlineEmployees == null){
+                        System.out.println("No airlines have been registered yet !!");
+                    }else{
+                        System.out.println("All airlines");
+                        for(int i = 0; i < airlineEmployees.length; i++){
+                            System.out.println(airlineEmployees[i].toString());
+                        }
+                    }
                 break;
+                // view all bookings
                 case 11:
+                    if(bookings == null){
+                        System.out.println("No bookings have been registered yet !!");
+                    }else{
+                        System.out.println("All bookings");
+                        for(int i = 0; i < bookings.length; i++){
+                            System.out.println(bookings[i].toString());
+                        }
+                    }
                 break;
+                //search flight by flight number
                 case 12:
+                    if(flights == null){
+                        System.out.println("No flights have been registered yet !!");
+                        break;
+                    }
+
+                    int searchFlightId = -1;
+                    // validation for flight id
+                    do{
+                        try{
+                            System.out.println("Enter the flight id you want to look for");
+                            searchFlightId = Integer.parseInt(input.nextLine());
+                            if(searchFlightId < 1){
+                                System.out.println("flight id to cancel can't be below 1");
+                            }
+                        }catch(NumberFormatException e){
+                            System.out.println("flight id should be a number");
+                        }
+                    }while(searchFlightId<1);
+
+                    boolean flightFound = false;
+                    // search for the flight id found in registered flights
+                    for(int i = 0; i < flights.length; i++){
+                        if(flights[i] != null && flights[i].getFlightId() == searchFlightId){
+                            System.out.println("Flight Found: "+ flights[i].toString());
+                            flightFound = true;
+                            break;
+                        }
+                    }
+                    if(!flightFound){
+                        System.out.println("Flight id not found with flight id "+searchFlightId);
+                    }
                 break;
+                // search for passengers using the passport number
                 case 13:
+                    if(passengers == null){
+                        System.out.println("No passengers have been registered yet !!");
+                        break;
+                    }
+                    // enter the passenger id you want to find and it's validatio
+                    int passengerId = -1;
+                    do{
+                        try{
+                            System.out.println("Enter the passenger id you want to look for");
+                            passengerId = Integer.parseInt(input.nextLine());
+                            if(passengerId < 1){
+                                System.out.println("passenger id can't be below 1");
+                            }
+                        }catch(NumberFormatException e){
+                            System.out.println("passenger id should be a number");
+                        }
+                    }while(passengerId<1);
+                    boolean passengerFound = false;
+                    for(int i = 0; i < passengers.length; i++){
+                        if(passengers[i] != null && passengers[i].getPassengerId() == passengerId){
+                            System.out.println("Passenger Found: "+ passengers[i].toString());
+                            passengerFound = true;
+                            break;
+                        }
+                    }
+                    if(!passengerFound){
+                        System.out.println("Passenger id not found with passenger id "+passengerId);
+                    }
                 break;
+                //search booking by by booking id
                 case 14:
+                    if(bookings == null){
+                        System.out.println("No bookings have been registered yet !!");
+                        break;
+                    }
+                    // entering the booking id and its validation
+                    int bookingId = -1;
+                    do{
+                        try{
+                            System.out.println("Enter the booking id you want to look for");
+                            bookingId = Integer.parseInt(input.nextLine());
+                            if(bookingId < 1){
+                                System.out.println("booking id can't be below 1");
+                            }
+                        }catch(NumberFormatException e){
+                            System.out.println("booking id should be a number");
+                        }
+                    }while(bookingId<1);
+
+                    // searching using the for loop for the booking id
+                    boolean bookingFound = false;
+                    for(int i = 0; i < bookings.length; i++){
+                        if(bookings[i] != null && bookings[i].getBookingId() == bookingId){
+                            System.out.println("Booking Found: "+ bookings[i].toString());
+                            bookingFound = true;
+                            break;
+                        }
+                    }
+                    if(!bookingFound){
+                        System.out.println("Booking id not found with booking id "+bookingId);
+                    }
                 break;
+                // checking avaialable seats
                 case 15:
+                    if(flights == null){
+                        System.out.println("No flights have been registered yet !!");
+                        break;
+                    }
+                    // flight id and it's validation
+                    int  flightId = -1;
+                    do{
+                        try{
+                            System.out.println("Enter the flight id you want to look for the available seats");
+                            flightId = Integer.parseInt(input.nextLine());
+                            if(flightId < 1){
+                                System.out.println("flight id can't be below 1");
+                            }
+                        }catch(NumberFormatException e){
+                            System.out.println("flight id should be a number");
+                        }
+                    }while(flightId<1);
+
+                    // searching for the available seats for the flight id
+                    boolean foundflight = false;
+                    for(int i = 0; i < flights.length; i++){
+                        if(flights[i] != null && flights[i].getFlightId() == flightId){
+                            System.out.println("Flight Found: "+ flights[i].getFlightId()+ " Available seats "+ flights[i].getAvailableSeats());
+                            foundflight = true;
+                            break;
+                        }
+                    }
+                    if(!foundflight){
+                        System.out.println("Flight id not found with flight id "+flightId);
+                    }
                 break;
+                // end point for the system if you want to exit
                 case 16:
                     System.out.println("Thank for visiting our system");
                 break;

@@ -11,7 +11,7 @@ public class Booking {
     private AirlineEmployee employee;
     private String bookingStatus;
 
-    private Booking(int bookingId, Passenger passenger, Flight flight, AirlineEmployee employee, String bookingStatus) {
+    public Booking(int bookingId, Passenger passenger, Flight flight, AirlineEmployee employee, String bookingStatus) {
         this.bookingId = bookingId;
         this.passenger = passenger;
         this.flight = flight;
