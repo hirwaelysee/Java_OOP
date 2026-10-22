@@ -55,6 +55,18 @@ public class LoanProduct {
         this.maximumRepaymentMonths = maximumRepaymentMonths;
     }
 
+    // calculateRepayable method
+    public double calculateRepayable(double principal){
+        double simpleInterest = principal*(this.interestRate/100)*(this.maximumRepaymentMonths/12.0);
+        return principal+simpleInterest;
+    }
+
+    // method overloading for calculating repayable
+    public double calculateRepayable(double principal, double annualRate, int months){
+        double simpleInterest= principal*(annualRate/100)*(months/12.0);
+        return principal+simpleInterest;
+    }
+
     // information for loan Product
     public void displayLoanProduct() {
         System.out.println("===================================================");
@@ -66,16 +78,5 @@ public class LoanProduct {
         System.out.println("Maximum Loan Amount: " + maximumLoanAmount);
         System.out.println("Maximum Repayment Months: " + maximumRepaymentMonths);
         System.out.println("=====================================================");
-    }
-
-    // calculateRepayable method
-    public double calculateRepayable(double principal){
-        double simpleInterest = principal*(this.interestRate/100)*(this.maximumRepaymentMonths/12);
-        return principal+simpleInterest;
-    }
-
-    public double calculateRepayable(double principal, double annualRate, int months){
-        double simpleInterest= principal*(annualRate/100)*(months/12.0);
-        return principal+simpleInterest;
     }
 }

@@ -18,12 +18,9 @@ public class Customer {
     }
 
     // constructor overloading to initialize customerid, customerName, customerAge
+    // overloading constructor demonstrating constructor chaining
     public Customer(int customerId, String customerName, int customerAge){
-        this.customerId = customerId;
-        this.customerName = customerName;
-        this.customerAge = customerAge;
-        this.customerEmail = "Not Provided";
-        this.monthlyIncome = 0.0;
+        this(customerId, customerName, "Not Provided", customerAge, 0.0);
     }
 
     // getters and setters for customerId

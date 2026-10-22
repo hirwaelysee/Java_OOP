@@ -59,8 +59,6 @@ public class LoanOfficer {
     // information for the loan officer
     public void displayLoanOfficerDetails() {
         System.out.println("=======================================");
-        System.out.println("Loan Officer Information");
-        System.out.println("=======================================");
         System.out.println("Officer Id: " + officerId);
         System.out.println("Officer Name: " + officerName);
         System.out.println("Officer Email: " + officerEmail);
