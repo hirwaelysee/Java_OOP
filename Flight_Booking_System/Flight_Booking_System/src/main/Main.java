@@ -62,12 +62,18 @@ public class Main {
                         }
                     } while (numberOfAirports < 1);
 
-                    airports = new Airport[numberOfAirports];
+                    // Preserve previously registered airports
+                    int previousAirportCount = (airports == null) ? 0 : airports.length;
+                    Airport[] updatedAirports = new Airport[previousAirportCount + numberOfAirports];
+                    for (int oldIdx = 0; oldIdx < previousAirportCount; oldIdx++) {
+                        updatedAirports[oldIdx] = airports[oldIdx];
+                    }
+                    airports = updatedAirports;
 
-                    for (int i = 0; i < numberOfAirports; i++) {
+                    for (int i = previousAirportCount; i < airports.length; i++) {
                         System.out.println("Enter details for airport " + (i + 1) + ":");
 
-                        // Airport ID validation and uniqueness check
+                        // Airport ID validation and uniqueness check across all records
                         int airportId = -1;
                         do {
                             try {
@@ -81,7 +87,7 @@ public class Main {
 
                                 boolean isDuplicate = false;
                                 for (int k = 0; k < i; k++) {
-                                    if (airports[k].getAirportId() == airportId) {
+                                    if (airports[k] != null && airports[k].getAirportId() == airportId) {
                                         isDuplicate = true;
                                         break;
                                     }
@@ -161,12 +167,18 @@ public class Main {
                         }
                     } while (numberOfFlights < 1);
 
-                    flights = new Flight[numberOfFlights];
+                    // Preserve previously registered flights
+                    int previousFlightCount = (flights == null) ? 0 : flights.length;
+                    Flight[] updatedFlights = new Flight[previousFlightCount + numberOfFlights];
+                    for (int oldIdx = 0; oldIdx < previousFlightCount; oldIdx++) {
+                        updatedFlights[oldIdx] = flights[oldIdx];
+                    }
+                    flights = updatedFlights;
 
-                    for (int i = 0; i < numberOfFlights; i++) {
+                    for (int i = previousFlightCount; i < flights.length; i++) {
                         System.out.println("Enter details for flight " + (i + 1) + ":");
 
-                        // Flight ID validation and uniqueness check
+                        // Flight ID validation and uniqueness check across all records
                         int flightId = 0;
                         do {
                             try {
@@ -179,7 +191,7 @@ public class Main {
 
                                 boolean isDuplicate = false;
                                 for (int k = 0; k < i; k++) {
-                                    if (flights[k].getFlightId() == flightId) {
+                                    if (flights[k] != null && flights[k].getFlightId() == flightId) {
                                         isDuplicate = true;
                                         break;
                                     }
@@ -193,7 +205,7 @@ public class Main {
                             }
                         } while (flightId < 1);
 
-                        // Flight Number validation and uniqueness check
+                        // Flight Number validation and uniqueness check across all records
                         String flightNumber = "";
                         do {
                             System.out.println("Enter flight number (e.g. WB101):");
@@ -205,7 +217,7 @@ public class Main {
 
                             boolean isDuplicate = false;
                             for (int k = 0; k < i; k++) {
-                                if (flights[k].getFlightNumber().equalsIgnoreCase(flightNumber)) {
+                                if (flights[k] != null && flights[k].getFlightNumber().equalsIgnoreCase(flightNumber)) {
                                     isDuplicate = true;
                                     break;
                                 }
@@ -360,12 +372,18 @@ public class Main {
                         }
                     } while (passengerCount < 1);
 
-                    passengers = new Passenger[passengerCount];
+                    // Preserve previously registered passengers
+                    int previousPassengerCount = (passengers == null) ? 0 : passengers.length;
+                    Passenger[] updatedPassengers = new Passenger[previousPassengerCount + passengerCount];
+                    for (int oldIdx = 0; oldIdx < previousPassengerCount; oldIdx++) {
+                        updatedPassengers[oldIdx] = passengers[oldIdx];
+                    }
+                    passengers = updatedPassengers;
 
-                    for (int i = 0; i < passengerCount; i++) {
+                    for (int i = previousPassengerCount; i < passengers.length; i++) {
                         System.out.println("Enter information for passenger " + (i + 1) + ":");
 
-                        // Passenger ID validation and uniqueness check
+                        // Passenger ID validation and uniqueness check across all records
                         int passengerId = 0;
                         do {
                             try {
@@ -378,7 +396,7 @@ public class Main {
 
                                 boolean isDuplicate = false;
                                 for (int k = 0; k < i; k++) {
-                                    if (passengers[k].getPassengerId() == passengerId) {
+                                    if (passengers[k] != null && passengers[k].getPassengerId() == passengerId) {
                                         isDuplicate = true;
                                         break;
                                     }
@@ -426,7 +444,7 @@ public class Main {
                             }
                         } while (passengerAge < 1);
 
-                        // Passenger Passport Number validation and uniqueness check
+                        // Passenger Passport Number validation and uniqueness check across all records
                         String passportNumber = "";
                         do {
                             System.out.println("Enter passport number:");
@@ -438,7 +456,7 @@ public class Main {
 
                             boolean isDuplicate = false;
                             for (int k = 0; k < i; k++) {
-                                if (passengers[k].getPassportNumber().equalsIgnoreCase(passportNumber)) {
+                                if (passengers[k] != null && passengers[k].getPassportNumber().equalsIgnoreCase(passportNumber)) {
                                     isDuplicate = true;
                                     break;
                                 }
@@ -474,13 +492,18 @@ public class Main {
                         }
                     } while (numberOfAirlineEmployees < 1);
 
-                    // Array initialization restored to prevent NullPointerException
-                    airlineEmployees = new AirlineEmployee[numberOfAirlineEmployees];
+                    // Preserve previously registered airline employees
+                    int previousEmployeeCount = (airlineEmployees == null) ? 0 : airlineEmployees.length;
+                    AirlineEmployee[] updatedEmployees = new AirlineEmployee[previousEmployeeCount + numberOfAirlineEmployees];
+                    for (int oldIdx = 0; oldIdx < previousEmployeeCount; oldIdx++) {
+                        updatedEmployees[oldIdx] = airlineEmployees[oldIdx];
+                    }
+                    airlineEmployees = updatedEmployees;
 
-                    for (int i = 0; i < numberOfAirlineEmployees; i++) {
+                    for (int i = previousEmployeeCount; i < airlineEmployees.length; i++) {
                         System.out.println("Enter details for airline employee " + (i + 1) + ":");
 
-                        // Employee ID validation and uniqueness check
+                        // Employee ID validation and uniqueness check across all records
                         int employeeId = 0;
                         do {
                             try {
@@ -493,7 +516,7 @@ public class Main {
 
                                 boolean isDuplicate = false;
                                 for (int k = 0; k < i; k++) {
-                                    if (airlineEmployees[k].getEmployeeId() == employeeId) {
+                                    if (airlineEmployees[k] != null && airlineEmployees[k].getEmployeeId() == employeeId) {
                                         isDuplicate = true;
                                         break;
                                     }
@@ -619,12 +642,18 @@ public class Main {
                         }
                     } while (numberOfBookings < 1);
 
-                    bookings = new Booking[numberOfBookings];
+                    // Preserve previously registered bookings
+                    int previousBookingCount = (bookings == null) ? 0 : bookings.length;
+                    Booking[] updatedBookings = new Booking[previousBookingCount + numberOfBookings];
+                    for (int oldIdx = 0; oldIdx < previousBookingCount; oldIdx++) {
+                        updatedBookings[oldIdx] = bookings[oldIdx];
+                    }
+                    bookings = updatedBookings;
 
-                    for (int i = 0; i < numberOfBookings; i++) {
+                    for (int i = previousBookingCount; i < bookings.length; i++) {
                         System.out.println("Enter details for booking " + (i + 1) + ":");
 
-                        // Booking ID validation and uniqueness check
+                        // Booking ID validation and uniqueness check across all records
                         int bookingId = 0;
                         do {
                             try {
@@ -637,7 +666,7 @@ public class Main {
 
                                 boolean isDuplicate = false;
                                 for (int k = 0; k < i; k++) {
-                                    if (bookings[k].getBookingId() == bookingId) {
+                                    if (bookings[k] != null && bookings[k].getBookingId() == bookingId) {
                                         isDuplicate = true;
                                         break;
                                     }
@@ -657,7 +686,7 @@ public class Main {
                             System.out.println("Enter passenger passport number:");
                             String passNo = input.nextLine().trim();
                             for (int j = 0; j < passengers.length; j++) {
-                                if (passengers[j].getPassportNumber().trim().equalsIgnoreCase(passNo)) {
+                                if (passengers[j] != null && passengers[j].getPassportNumber().trim().equalsIgnoreCase(passNo)) {
                                     selectedPassenger = passengers[j];
                                     break;
                                 }
@@ -674,7 +703,7 @@ public class Main {
                             String flightNo = input.nextLine().trim();
 
                             for (int j = 0; j < flights.length; j++) {
-                                if (flights[j].getFlightNumber().equalsIgnoreCase(flightNo)) {
+                                if (flights[j] != null && flights[j].getFlightNumber().equalsIgnoreCase(flightNo)) {
                                     selectedFlight = flights[j];
                                     break;
                                 }
@@ -694,7 +723,7 @@ public class Main {
                                 System.out.println("Enter airline employee ID processing this booking:");
                                 int empId = Integer.parseInt(input.nextLine());
                                 for (int j = 0; j < airlineEmployees.length; j++) {
-                                    if (airlineEmployees[j].getEmployeeId() == empId) {
+                                    if (airlineEmployees[j] != null && airlineEmployees[j].getEmployeeId() == empId) {
                                         selectedAirlineEmployee = airlineEmployees[j];
                                         break;
                                     }
@@ -762,7 +791,9 @@ public class Main {
                     } else {
                         System.out.println("--- All Registered Airports ---");
                         for (int i = 0; i < airports.length; i++) {
-                            System.out.println(airports[i].toString());
+                            if (airports[i] != null) {
+                                System.out.println(airports[i].toString());
+                            }
                         }
                     }
                     break;
@@ -774,7 +805,9 @@ public class Main {
                     } else {
                         System.out.println("--- All Registered Flights ---");
                         for (int i = 0; i < flights.length; i++) {
-                            System.out.println(flights[i].toString());
+                            if (flights[i] != null) {
+                                System.out.println(flights[i].toString());
+                            }
                         }
                     }
                     break;
@@ -786,7 +819,9 @@ public class Main {
                     } else {
                         System.out.println("--- All Registered Passengers ---");
                         for (int i = 0; i < passengers.length; i++) {
-                            System.out.println(passengers[i].toString());
+                            if (passengers[i] != null) {
+                                System.out.println(passengers[i].toString());
+                            }
                         }
                     }
                     break;
@@ -798,7 +833,9 @@ public class Main {
                     } else {
                         System.out.println("--- All Registered Airline Employees ---");
                         for (int i = 0; i < airlineEmployees.length; i++) {
-                            System.out.println(airlineEmployees[i].toString());
+                            if (airlineEmployees[i] != null) {
+                                System.out.println(airlineEmployees[i].toString());
+                            }
                         }
                     }
                     break;
