@@ -106,4 +106,10 @@ public class HotelBooking {
         System.out.println("======================================");
     }
 
+    // you could also use the toString method and override it.
+//    @Override
+//    public String toString() {
+//        return "Booking Id: " + this.bookingId + " Customer Name: " + this.customerName + " Room Type: " +this.roomType + " Number of nights: " +this.numberOfNights + " Number of guests: " +this.numberOfGuests;
+//    }
+
 }
