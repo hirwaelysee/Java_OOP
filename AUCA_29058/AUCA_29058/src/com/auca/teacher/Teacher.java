@@ -75,5 +75,41 @@ public class Teacher extends AcademicMember {
     };
     public String getAcademicCategory(){
         return "";
+    }
+
+    @Override
+    public String getDisplayName() {
+        // TODO Auto-generated method stub
+        return null;
+    }
+
+    @Override
+    public String getId() {
+        // TODO Auto-generated method stub
+        return null;
+    }
+
+    @Override
+    public boolean isActive() {
+        // TODO Auto-generated method stub
+        return false;
+    }
+
+    @Override
+    public String getRegistrationSummary() {
+        // TODO Auto-generated method stub
+        return null;
+    }
+
+    @Override
+    public void printDetails() {
+        // TODO Auto-generated method stub
+        
+    }
+
+    @Override
+    public void validate() {
+        // TODO Auto-generated method stub
+        
     };
 }
