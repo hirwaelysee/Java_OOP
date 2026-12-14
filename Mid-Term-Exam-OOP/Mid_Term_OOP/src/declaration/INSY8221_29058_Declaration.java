@@ -48,13 +48,15 @@ public class INSY8221_29058_Declaration {
         System.out.println("==================================");
     }
 
+    // for standard vat
     public double calculateTax(double amount){
-        return amount * declaredTax;
+        return amount * 0.18;
     }
 
     // overloading the calculate tax
+    // used for other tax types such as PAYE and Income tax
     public double calculateTax(double amount, double rate){
-        return amount * declaredTax * rate;
+        return amount * rate;
     }
 
 }

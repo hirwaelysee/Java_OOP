@@ -45,9 +45,6 @@ public class INSY8221_29058_Main {
                         System.out.println("Invalid input Please input a number");
                     }
 
-                    taxPayer = new INSY8221_29058_Tax_Payer[numberOfTaxPayers];
-
-
                     for(int i = 0; i < numberOfTaxPayers; i++){
                         System.out.println("Enter information for the "+ (i+1) +" payer");
                         // tax payer tin validation
@@ -141,9 +138,9 @@ public class INSY8221_29058_Main {
                     }
 
                     // displaying information of registered tax payers.
-                    for(int i = 0; i < taxPayer.length; i++){
-                        taxPayer[i].displayInformation();
-                    }
+//                    for(int i = 0; i < taxPayer.length; i++){
+//                        taxPayer[i].displayInformation();
+//                    }
 
                 break;
                 // registering tax account
@@ -157,8 +154,6 @@ public class INSY8221_29058_Main {
                             System.out.println("Please enter a number");
                         }
                     }while(numberOfAccounts<1);
-
-                    taxAccounts = new INSY8221_29058_Tax_Account[numberOfAccounts];
 
                     for(int i = 0; i < numberOfAccounts; i++){
                         // entering an account number
@@ -178,12 +173,12 @@ public class INSY8221_29058_Main {
                                 }
                             }
                             if (isDuplicate) {
-                                System.out.println("Flight ID already in use. Please enter a different flight ID:");
+                                System.out.println("Account number already in use please use a different account number");
                                 accountNumber = "";
                             }
                         }while(accountNumber.isEmpty());
 
-                        // tax payer tin
+                        // tax payer tin and checking if it is registered
                         String taxPayerTin = "";
                         do{
                             System.out.println("Enter tax payer tin");
@@ -192,34 +187,60 @@ public class INSY8221_29058_Main {
                             if(taxPayerTin.length() != 10){
                                 System.out.println("Invalid length of taxpayer tin number");
                             }
-                            // checking if the tax payer tin is owned by someone else
-//                            boolean isThere = false;
-//                            for(int j = 0; j < taxPayer.length; j++){
-//                                if(taxPayer[j].getTaxPayerTin().equals(taxPayerTin)){
-//                                    isThere = true;
-//                                    break;
-//                                }
-//                            }
-//                            if(!isThere){
-//                                System.out.println("Tax payer tin is not valid and registered");
-//                                taxPayerTin = "";
-//                            }
+                          //checking if the tax payer tin is owned by someone else
+                            boolean isThere = false;
+                            for(int j = 0; j < taxPayer.length; j++){
+                                if(taxPayer[j].getTaxPayerTin().equals(taxPayerTin)){
+                                    isThere = true;
+                                    break;
+                                }
+                            }
+                            if(!isThere){
+                                System.out.println("Tax payer tin is not valid and registered");
+                                taxPayerTin = "";
+                            }
                         }while(taxPayerTin.length() != 10);
 
-                        // taxtype
+                        // taxtype and assigning the tax rate
                         String taxType = "";
+                        int taxChoice = 0;
+                        int taxRate = 0;
                         do{
-                            System.out.println("Enter tax payer type");
-                            taxType = input.nextLine();
-                            if(taxType.isEmpty()){
-                                System.out.println("Tax payer type cannot be empty");
+                            try{
+                                System.out.println("Enter tax payer type");
+                                System.out.println("Enter 1 for VAT (18%)");
+                                System.out.println("Enter 2 for PAYE (15%)");
+                                System.out.println("Enter 3 for Income Tax (30%)");
+
+                                taxChoice = Integer.parseInt(input.nextLine());
+                                if(taxChoice<1 || taxChoice>3){
+                                    System.out.println("Tax payer type cannot be empty");
+                                }
+                            }catch (NumberFormatException e){
+                                System.out.println("Enter a number for the choice between 1 and 3");
                             }
-                        }while(taxType.isEmpty());
+
+                        }while(taxChoice <1 || taxChoice>3);
+
+                        switch (taxChoice){
+                            case 1:
+                                taxRate = 18;
+                                taxType = "VAT";
+                            break;
+                            case 2:
+                                taxRate = 15;
+                                taxType = "PAYE";
+                            break;
+                            case 3:
+                                taxRate = 30;
+                                taxType = "Income Tax";
+                            break;
+                        }
 
                         // account status
                         String accountStatus = "";
                         do{
-                            System.out.println("Enter account status");
+                            System.out.println("Enter account status either Frozen, Active, Archived");
                             accountStatus = input.nextLine();
                             if(accountStatus.isEmpty()){
                                 System.out.println("Account status cannot be empty");
@@ -228,10 +249,6 @@ public class INSY8221_29058_Main {
 
                         INSY8221_29058_Tax_Account obj1 = new INSY8221_29058_Tax_Account(accountNumber, taxPayerTin, taxType, accountStatus);
                         taxAccounts[i]= obj1;
-                    }
-                    // displaying information of tax accounts
-                    for(int i = 0; i < taxAccounts.length; i++){
-                        taxAccounts[i].displayTaxPayerInformation();
                     }
                 break;
                 // submit declaration and calculate tax
@@ -250,9 +267,9 @@ public class INSY8221_29058_Main {
 
                     }while(declarationNumber<1);
 
-                    declarations = new INSY8221_29058_Declaration[declarationNumber];
 
                     for(int i = 0; i < declarationNumber; i++){
+                        INSY8221_29058_Tax_Account targetAccount = null;
                         // declaration id
                         String declarationID = "";
                         do{
@@ -269,7 +286,7 @@ public class INSY8221_29058_Main {
                                 }
                             }
                             if (isDuplicate) {
-                                System.out.println("Flight ID already in use. Please enter a different flight ID:");
+                                System.out.println("Declaration id already taken please register a new declaration id:");
                                 declarationID = "";
                             }
                         }while(declarationID.isEmpty());
@@ -282,33 +299,48 @@ public class INSY8221_29058_Main {
                             if(accountNumber.isEmpty()){
                                 System.out.println("Account number cannot be empty");
                             }
-
+                            // checking if the tax account is registered
+                            boolean isThere = false;
+                            for(int j=0; j<taxAccounts.length;j++){
+                                if(taxAccounts[i].getAccountNumber().equals(accountNumber)){
+                                    targetAccount = taxAccounts[i];
+                                    isThere = true;
+                                    break;
+                                }
+                            }
+                            if(!isThere){
+                                System.out.println("Account number doesn't exist first register an account");
+                                accountNumber = "";
+                            }
                         }while(accountNumber.isEmpty());
 
                         // taxable amount
                         double taxableAmount = 0;
                         do{
-                            System.out.println("Enter taxable amount");
-                            taxableAmount = Double.parseDouble(input.nextLine());
-                            if(taxableAmount < 0){
-                                System.out.println("Invalid taxable amount");
+                            try{
+                                System.out.println("Enter taxable amount");
+                                taxableAmount = Double.parseDouble(input.nextLine());
+                                if(taxableAmount < 0){
+                                    System.out.println("Invalid taxable amount");
+                                }
+                            }catch (NumberFormatException e){
+                                System.out.println("Taxable amount should be a number");
                             }
                         }while(taxableAmount < 0);
 
-                        // declared tax
                         double declaredTax = 0;
-                        do{
-                            try{
-                                System.out.println("Enter tax payer tin");
-                                declaredTax = Double.parseDouble(input.nextLine());
-                                if(declaredTax != 18 || declaredTax != 30){
-                                    System.out.println("Declared Tax should be between 18 and 30");
-                                }
-                            }catch(NumberFormatException e){
-                                System.out.println("Please Insert a number");
-                            }
+                        String taxType = targetAccount.getTaxType();
 
-                        }while(declaredTax != 18 || declaredTax != 30);
+                        INSY8221_29058_Declaration calcHelper = new INSY8221_29058_Declaration("", "", 0.0, 0.0);
+
+                        if(taxType.equals("VAT")){
+                            declaredTax = calcHelper.calculateTax(taxableAmount);
+                        } else if (taxType.equals("PAYE")) {
+                            declaredTax = calcHelper.calculateTax(taxableAmount,0.15);
+                        } else if (taxType.equals("Income Tax")) {
+                            declaredTax = calcHelper.calculateTax(taxableAmount,0.30);
+                        }
+
 
                         INSY8221_29058_Declaration obj1 = new INSY8221_29058_Declaration(declarationID, accountNumber, taxableAmount, declaredTax);
                         declarations[i] = obj1;
@@ -318,8 +350,84 @@ public class INSY8221_29058_Main {
                         declarations[i].displayDeclarationInformation();
                     }
                 break;
+
                 // make payment
                 case 4:
+                    int numberOfPayment = 0;
+                    // number of payments
+                    do{
+                        try{
+                            System.out.println("Enter number of payment");
+                            numberOfPayment = Integer.parseInt(input.nextLine());
+
+                            if(numberOfPayment<0){
+                                System.out.println("Number of payment can't be less than zero");
+                            }
+                        }catch (NumberFormatException e){
+                            System.out.println("Number of payment should be a number");
+                        }
+                    }while(numberOfPayment<0);
+
+                    for(int i=0; i<numberOfPayment; i++){
+                        //payment id
+                        String paymentId = "";
+                        do{
+                            System.out.println("Enter the payment id");
+                            paymentId = input.nextLine();
+
+                            if(paymentId.isEmpty()){
+                                System.out.println("Payment id can not be empty");
+                            }
+
+                            boolean isDuplicate = false;
+                            for(int j=0; j<i; j++){
+                                if(payments[j].getPaymentId().equals(paymentId)){
+                                    isDuplicate = true;
+                                    break;
+                                }
+                            }
+                            if(isDuplicate){
+                                System.out.println("The payment id is already taken");
+                                paymentId = "";
+                            }
+                        }while(paymentId.isEmpty());
+
+                        // declaration id
+                        String declarationId = "";
+                        do{
+                            System.out.println("Enter the declaration id");
+                            declarationId = input.nextLine();
+
+                            if(declarationId.isEmpty()){
+                                System.out.println("declaration id can't be empty");
+                            }
+                            // checking if the declaration id exist
+                            boolean isThere = false;
+                            for(int j=0; j<declarations.length;j++){
+                                if(declarations[i].getDeclarationId().equals(declarationId)){
+                                    isThere = true;
+                                    break;
+                                }
+                            }
+                            if(!isThere){
+                                System.out.println("Declaration is not registered please register it");
+                                declarationId = "";
+                            }
+                        }while(declarationId.isEmpty());
+
+                        // amount Paid
+                        double amountPaid=0;
+                        do{
+                            try{
+                                System.out.println("Enter the amount Paid");
+                                amountPaid = Integer.parseInt(input.nextLine());
+
+                            }catch (NumberFormatException e){
+                                System.out.println("Amount paid should be a number");
+                            }
+                        }while(amountPaid<0);
+                    }
+
                 break;
                 // view tax payer summary
                 case 5:
