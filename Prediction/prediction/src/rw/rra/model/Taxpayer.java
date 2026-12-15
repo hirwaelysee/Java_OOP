@@ -8,7 +8,6 @@ public class Taxpayer {
     private String taxpayerPhone;
     private String taxpayerEmail;
 
-    // full constructor with all five fields
     public Taxpayer(String taxpayerTin, String taxpayerName, int taxpayerAge, String taxpayerPhone, String taxpayerEmail) {
         this.taxpayerTin = taxpayerTin;
         this.taxpayerName = taxpayerName;
@@ -17,7 +16,7 @@ public class Taxpayer {
         this.taxpayerEmail = taxpayerEmail;
     }
 
-    // short constructor (overloading) - it calls the full one using this(...)
+    
     public Taxpayer(String taxpayerTin, String taxpayerName, int taxpayerAge) {
         this(taxpayerTin, taxpayerName, taxpayerAge, "Not provided", "Not provided");
     }

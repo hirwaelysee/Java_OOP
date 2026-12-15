@@ -14,12 +14,10 @@ public class Declaration {
         this.declaredTax = 0;
     }
 
-    // first version: uses a default rate of 18% (VAT)
     public double calculateTax(double amount) {
         return amount * 0.18;
     }
 
-    // overloaded version: the rate is given
     public double calculateTax(double amount, double rate) {
         return amount * rate;
     }
